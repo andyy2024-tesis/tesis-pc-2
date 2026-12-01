@@ -654,7 +654,7 @@ class GuitarNet(nn.Module):
         self._rec = rec.idx
         self._delta_rise = torch.zeros((), device=dev)
 
-        feats = torch.tensor(rec.frame_features(w0, cfg), device=dev)  # (V, F, N_FEAT), frames from w0 - burn
+        feats = torch.as_tensor(rec.frame_features(w0, cfg), device=dev)  # (V, F, N_FEAT), frames from w0 - burn (as_tensor: generated controls keep their gradient)
         V, F, _ = feats.shape
         x = torch.cat([feats, feats.mean(0, keepdim=True).expand(V, -1, -1), emb[None, None].expand(V, F, -1)], -1)
         z = self.inp(x)
