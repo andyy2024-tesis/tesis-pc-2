@@ -402,9 +402,38 @@ def fig_partes():
     return fig
 
 
+# ---------------------------------------------------------------------------------------------------------------
+def fig_escucha():
+    """Listening test with other listeners (analysis/listening_test_results.py -> results/listening_test.json):
+    mean realism 0-100 per version with its 95 % bootstrap interval over listeners."""
+    d = json.loads((RES / "listening_test.json").read_text())
+    V = d["versions"]
+    lab = {"real": "Grabación real", "v2_100": "V2 + vector (pares de 100 grab.)", "final_v2": "Final + adv → V2",
+           "x5": "Final · 100 grab. · 5× + adv", "final": "Final + adv", "ddsp": "D2 (DDSP)"}
+    col = {"real": GRAY, "v2_100": S2, "final_v2": S2, "x5": S1, "final": S1, "ddsp": MUTED}
+    order = sorted(V, key=lambda v: -V[v]["realismo"])
+    fig, ax = plt.subplots(figsize=(C, 2.2))
+    for i, v in enumerate(order):
+        m, (lo, hi) = V[v]["realismo"], V[v]["ci"]
+        ax.plot([lo, hi], [i, i], color=col[v], lw=2, solid_capstyle="round", zorder=2)
+        ax.plot([m], [i], "o", ms=5.5, color=col[v], mec="white", mew=0.8, zorder=3)
+        ax.text(hi + 1.5, i, f"{m:.0f}", va="center", fontsize=6.5, color=TEXT)
+    ax.set_yticks(range(len(order)), [lab[v] for v in order], fontsize=7)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 100)
+    ax.set_xticks([0, 25, 50, 75, 100])
+    ax.tick_params(axis="x", labelsize=7)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlabel(f"Realismo (0 a 100), {d['listeners']} oyentes", fontsize=7)
+    clean(ax, grid="x")
+    ax.spines["left"].set_visible(False)
+    fig.tight_layout()
+    return fig
+
+
 FIGS = {"arquitectura": fig_arquitectura, "perdida": fig_perdida, "viento": fig_viento,
         "inarmonicidad": fig_inarmonicidad, "rigidez": fig_rigidez, "espectrogramas": fig_espectrogramas,
-        "vocoder": fig_vocoder, "partes": fig_partes}
+        "vocoder": fig_vocoder, "partes": fig_partes, "escucha": fig_escucha}
 
 
 def main():

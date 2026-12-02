@@ -19,6 +19,7 @@ dependencies = [
     "pyarrow>=25.0.1",
     "nnaudio>=0.3.4",
     "pyloudnorm>=0.2.0",
+    "psycopg[binary]>=3.3.9",
 ]
 
 [project.scripts]
