@@ -374,10 +374,37 @@ def fig_vocoder():
     fig.tight_layout()
     return fig
 
+# ---------------------------------------------------------------------------------------------------------------
+def fig_partes():
+    """What each part of the final model is worth in the spectral loss (numbers from tab:leave-one-out and
+    tab:e10-redes): loss with the part removed minus the full model (5.79, mean of three seeds); the strings, added
+    later, as the drop when added to M2 + timbre 32 (mean of two seeds)."""
+    rows = [("Timbre del ataque", 0.21, "q"), ("Respuesta del cuerpo", 0.10, "q"), ("Cuerdas (tablatura)", 0.09, "a"),
+            ("Dos decaimientos", 0.02, "q"), ("Ruido residual", 0.02, "q"), ("Compuerta", 0.00, "q"),
+            ("Clic", -0.01, "q")][::-1]
+    fig, ax = plt.subplots(figsize=(C, 2.6))
+    y = np.arange(len(rows))
+    for i, (name, v, k) in enumerate(rows):
+        ax.barh(i, v, height=0.62, color=S1 if k == "q" else S2, zorder=2)
+        ax.text(max(v, 0) + 0.005, i, f"{v:+.2f}".replace("-", "−"), va="center",
+                fontsize=6.5, color=TEXT)
+    ax.set_yticks(y, [r[0] for r in rows], fontsize=7)
+    ax.axvline(0, color=MUTED, lw=0.8, zorder=3)
+    ax.set_xlim(-0.03, 0.25)
+    ax.set_xlabel("Aumento de la pérdida sin la parte", fontsize=7)
+    ax.tick_params(axis="x", labelsize=7)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color=S1, label="quitada del modelo final (5.79)"),
+                       Patch(color=S2, label="añadida después (media de dos semillas)")],
+              loc="lower left", bbox_to_anchor=(-0.55, 1.0), ncol=1, fontsize=6, handlelength=1.0, borderaxespad=0.2)
+    clean(ax, grid="x")
+    fig.tight_layout()
+    return fig
+
 
 FIGS = {"arquitectura": fig_arquitectura, "perdida": fig_perdida, "viento": fig_viento,
         "inarmonicidad": fig_inarmonicidad, "rigidez": fig_rigidez, "espectrogramas": fig_espectrogramas,
-        "vocoder": fig_vocoder}
+        "vocoder": fig_vocoder, "partes": fig_partes}
 
 
 def main():
