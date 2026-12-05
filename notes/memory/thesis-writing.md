@@ -18,7 +18,7 @@ figuras/kad-versiones.pdf (analysis/fig_kad.py in the code repo).
 2026-12-03: page-8 verdict and final system filled everywhere (commit b8c7671): new ch5 paragraph sec:sistema-final,
 ch6 sec:res-ultima-escucha, contact = catch-all noise filter (ch5, ch6, ch7 limitation), future work "la sala dentro del
 sintetizador" + "un sintetizador sin vocoder". Naming: \modelo{Final · 100 grabaciones} in ch6/ch7 = the 5x model; the
-final system's synth is "el primer modelo de 100 grabaciones". Only \pendiente left: public repo URL (apéndice D). All 8 figures are in (2026-11-23), 11pt single
+final system's synth is "el primer modelo de 100 grabaciones". Apéndice D filled 2026-12-04 (public repo URL + weights on Hugging Face); no \pendiente left. All 8 figures are in (2026-11-23), 11pt single
 column, impersonal voice ([[thesis-style]]).
 
 Names in the thesis follow the listening-page catalog, except: embedding -> "vector de la grabación" ("vector del
