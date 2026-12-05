@@ -1,0 +1,4 @@
+model-e6-structured_v9_base_t32_noise_strongD 85 clips
+model-e6-structured_v11_m1_attn_ahead_contact_noise_strongD_rise 85 clips
+model-e6-structured_v12_final_noise_strongD_rise 85 clips
+model-structured_v12_final_learnedB 85 clips

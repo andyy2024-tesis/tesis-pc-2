@@ -1,0 +1,131 @@
+22:40:50 start _v12_final
+22:44:10 start _v12_final_learnedB
+23:53:39 end _v12_final exit 0
+23:53:39 start adv structured_v12_final_noise_strongD_rise
+00:02:05 end _v12_final_learnedB exit 0
+00:02:05 start adv structured_v12_final_learnedB_noise_strongD_rise
+01:15:11 end adv structured_v12_final_noise_strongD_rise exit 0
+01:20:09 end adv structured_v12_final_learnedB_noise_strongD_rise exit 0
+01:20:09 all done
+01:20:41 start render e6/structured_v12_final_noise_strongD_rise
+01:21:16 end render e6/structured_v12_final_noise_strongD_rise exit 0
+01:21:16 start render e6/structured_v12_final_learnedB_noise_strongD_rise
+01:21:51 end render e6/structured_v12_final_learnedB_noise_strongD_rise exit 0
+01:21:51 start phase2 batch 8
+01:22:25 end phase2 batch 8 exit 1
+01:22:25 start phase2 batch 6
+01:22:59 end phase2 batch 6 exit 1
+01:22:59 start phase2 batch 4
+01:23:30 end phase2 batch 4 exit 1
+01:27:36 start _v12_final_learnedB_data100
+01:32:31 stopped _v12_final_learnedB_data100 (20 GB; phase 2 first)
+01:35:55 start phase2 (ckpt) batch 8
+01:39:51 eval done
+01:39:51 phase2 done
+01:42:18 start v3_shallow
+01:46:15 end phase2 exit 0
+01:46:25 phase2 stopped at step 10000
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "/home/sis.virtual.uniandes.edu.co/a.boteror/Documentos/tesis/.venv/lib/python3.10/site-packages/torch/serialization.py", line 1425, in load
+    with _open_file_like(f, "rb") as opened_file:
+  File "/home/sis.virtual.uniandes.edu.co/a.boteror/Documentos/tesis/.venv/lib/python3.10/site-packages/torch/serialization.py", line 751, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+  File "/home/sis.virtual.uniandes.edu.co/a.boteror/Documentos/tesis/.venv/lib/python3.10/site-packages/torch/serialization.py", line 732, in __init__
+    super().__init__(open(name, mode))
+FileNotFoundError: [Errno 2] No such file or directory: 'analysis/results/e12/p2_real/last.pt'
+01:46:26 start v1_mix20
+01:46:31 end v1_mix20 exit 0
+01:46:31 start ddsp100 queue
+01:46:31 start _v12_final_learnedB_data100
+01:56:52 queue misfire: next.sh matched after.sh's old 'end phase2' lines, stopped phase 2 at ~step 400; v1 failed (no checkpoint); data100 stopped again
+01:57:07 start p2_real (8000 steps)
+02:11:35 end v3_shallow exit 0
+02:12:00 start v3_x0res
+02:23:02 end v3_x0res exit 0
+02:23:02 start v3b_flow
+02:58:16 end v3b_flow exit 0
+03:05:43 start v3_x0res (rerun)
+03:06:56 start v3b_flow_noise
+03:54:46 end v3b_flow_noise exit 0
+03:58:18 end v3_x0res exit 0
+05:42:58 end p2_real exit 0
+05:42:58 start v1_mix20
+05:44:32 start cpu_p2
+05:56:29 end cpu_p2 marker_cpu_p2_done
+07:50:59 end v1_mix20 exit 0
+07:50:59 start v2_inject20
+09:59:08 end v2_inject20 exit 0
+09:59:08 start s_stems20
+10:56:13 end s_stems20 exit 0
+10:56:13 start _v12_final_learnedB_data100
+10:56:33 s_stems20 stopped by hand: diverged from step 600 (mel 1.6 -> 12.9, eval at 2000 = 58.6); silent stems give a constant -11.5 log-mel input
+13:07:18 end _v12_final_learnedB_data100 exit 0
+13:07:18 start adv structured_v12_final_learnedB_data100_noise_strongD_rise
+13:08:48 end adv structured_v12_final_learnedB_data100_noise_strongD_rise exit 0
+13:09:48 start render e6/structured_v12_final_learnedB_data100_noise_strongD_rise
+13:09:55 end render e6/structured_v12_final_learnedB_data100_noise_strongD_rise exit 0
+13:09:55 data100 done
+13:09:55 queue_final finished
+13:10:15 start s_stems20b
+15:18:06 end s_stems20b exit 0
+15:20:27 phase45: route v2, pairs 20 (structured_v12_final_learnedB_noise_strongD_rise)
+15:20:27 start p4_v2_strings20
+17:27:44 end p4_v2_strings20 exit 0
+17:27:44 start p5_real44
+20:25:20 end p5_real44 exit 0
+20:25:20 start p5_v2_mix20_44k
+21:26:47 restart after reboot
+21:26:47 start p5_v2_mix20_44k
+23:41:40 end p5_v2_mix20_44k exit 0
+23:41:40 phase45 finished
+23:41:40 start adv structured_v12_final_learnedB_data100_noise_strongD_rise
+00:24:37 end adv structured_v12_final_learnedB_data100_noise_strongD_rise exit 0
+00:24:37 start render e6/structured_v12_final_learnedB_data100_noise_strongD_rise
+00:28:13 end render e6/structured_v12_final_learnedB_data100_noise_strongD_rise exit 0
+00:28:13 start v1_mix100
+02:35:51 end v1_mix100 exit 0
+02:35:51 data100 requeue finished
+02:35:51 start render e6/structured_v9_base_t32_noise_strongD
+02:36:29 end render e6/structured_v9_base_t32_noise_strongD exit 0
+02:36:29 start v2_fav20
+04:44:07 end v2_fav20 exit 0
+04:44:07 v2_fav20 finished
+17:27:36 start _v13_ahead_strings
+17:30:56 start _v13_final_nocontact
+18:21:46 end _v13_ahead_strings exit 0
+18:21:46 start adv structured_v13_ahead_strings_noise_strongD_rise
+18:41:43 end _v13_final_nocontact exit 0
+18:41:43 start adv structured_v13_final_nocontact_noise_strongD_rise
+19:25:53 end adv structured_v13_ahead_strings_noise_strongD_rise exit 0
+19:43:03 end adv structured_v13_final_nocontact_noise_strongD_rise exit 0
+19:43:03 isolate trained
+19:43:45 isolate finished
+20:09:51 media_isolate done
+21:51:02 start render e6/structured_v13_final_nocontact_noise_strongD_rise
+21:51:33 end render e6/structured_v13_final_nocontact_noise_strongD_rise exit 0
+21:51:33 start v2_nocontact20
+23:59:22 end v2_nocontact20 exit 0
+23:59:50 v2_nocontact finished
+00:00:46 start v2_recddsp20
+02:08:13 end v2_recddsp20 exit 0
+02:08:22 start v2_rectable20
+04:15:51 end v2_rectable20 exit 0
+04:16:00 start _v12_final_learnedB_data100x5
+04:16:42 embed20 finished, pick ddsp
+07:48:55 end _v12_final_learnedB_data100x5 exit 0
+07:48:55 start adv structured_v12_final_learnedB_data100x5_noise_strongD_rise
+11:29:19 end adv structured_v12_final_learnedB_data100x5_noise_strongD_rise exit 0
+11:29:19 start render e6/structured_v12_final_learnedB_data100x5_noise_strongD_rise
+11:32:57 end render e6/structured_v12_final_learnedB_data100x5_noise_strongD_rise exit 0
+11:33:11 using embedding ddsp
+11:33:11 start v2_recddspx5
+11:33:33 ddsp x5 finished
+22:11:11 end v2_recddspx5 exit 0
+22:11:23 start v2_x5
+08:54:21 end v2_x5 exit 0
+08:54:58 v2 x5 finished
+08:54:58 start v2_recddsp100
+19:32:21 end v2_recddsp100 exit 0
+19:32:49 v2 rec100 finished
+16:24:30 media_p8 done

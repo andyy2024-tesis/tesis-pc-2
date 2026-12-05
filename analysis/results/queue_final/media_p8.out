@@ -1,0 +1,21 @@
+done e6/structured_v12_final_learnedB_data100x5_noise_strongD_rise
+306_7c1wc
+done e6/structured_v12_final_learnedB_data100x5_noise_strongD_rise {"023_Ypswc": {"strings": -0.0, "burst": -31.9, "contact": -45.0, "body": -20.7, "floor": -35.4, "noise": -40.3}, "176_mM1wc": {"strings": -0.2, "burst": -31.5, "contact": -44.5, "body": -13.6, "floor": -32.2, "noise": -28.4}, "276_jw1wc": {"strings": -0.1, "burst": -38.3, "contact": -37.6, "body": -17.1, "floor": -41.2, "noise": -33.3}, "277_Pw1wc": {"strings": -0.1, "burst": -29.5, "contact": -32.0, "body": -15.8, "floor": -36.9, "noise": -38.6}, "306_7c1wc": {"strings": -0.3, "burst": -31.2, "contact": -30.6, "body": -12.8, "floor": -37.6, "noise": -37.0}}
+16:24:01 excerpts v2_recddsp20 e6-structured_v12_final_learnedB_noise_strongD_rise
+done 306_7c1wc
+16:24:04 excerpts v2_rectable20 e6-structured_v12_final_learnedB_noise_strongD_rise
+done 306_7c1wc
+16:24:08 excerpts v2_nocontact20 e6-structured_v13_final_nocontact_noise_strongD_rise
+done 306_7c1wc
+16:24:12 excerpts v2_x5 e6-structured_v12_final_learnedB_data100x5_noise_strongD_rise
+done 306_7c1wc
+16:24:17 excerpts v2_recddspx5 e6-structured_v12_final_learnedB_data100x5_noise_strongD_rise
+done 306_7c1wc
+16:24:21 excerpts v2_recddsp100 e6-structured_v12_final_learnedB_data100_noise_strongD_rise
+done 306_7c1wc
+done voc-v2_recddsp20-e6-structured_v12_final_learnedB_noise_strongD_rise
+done voc-v2_rectable20-e6-structured_v12_final_learnedB_noise_strongD_rise
+done voc-v2_nocontact20-e6-structured_v13_final_nocontact_noise_strongD_rise
+done voc-v2_x5-e6-structured_v12_final_learnedB_data100x5_noise_strongD_rise
+done voc-v2_recddspx5-e6-structured_v12_final_learnedB_data100x5_noise_strongD_rise
+done voc-v2_recddsp100-e6-structured_v12_final_learnedB_data100_noise_strongD_rise

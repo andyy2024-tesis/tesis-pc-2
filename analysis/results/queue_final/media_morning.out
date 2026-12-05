@@ -1,0 +1,11 @@
+done e6/structured_v12_final_learnedB_data100_noise_strongD_rise
+done e6/structured_v12_final_learnedB_data100_noise_strongD_rise:nonoise
+277_Pw1wc
+306_7c1wc
+done structured_v12_final_learnedB_data100 {"023_Ypswc": {"strings": -0.0, "burst": -36.2, "contact": -48.8, "body": -23.2, "floor": -38.5, "noise": -41.4}, "176_mM1wc": {"strings": 0.0, "burst": -36.3, "contact": -44.5, "body": -19.6, "floor": -35.6, "noise": -30.0}, "276_jw1wc": {"strings": -0.1, "burst": -43.5, "contact": -41.4, "body": -19.7, "floor": -43.1, "noise": -39.6}, "277_Pw1wc": {"strings": -0.0, "burst": -39.1, "contact": -33.6, "body": -19.7, "floor": -38.3, "noise": -44.6}, "306_7c1wc": {"strings": -0.1, "burst": -34.5, "contact": -34.3, "body": -16.5, "floor": -38.6, "noise": -47.0}}
+done e6/structured_v12_final_learnedB_data100_noise_strongD_rise {"023_Ypswc": {"strings": -0.0, "burst": -33.2, "contact": -51.7, "body": -21.4, "floor": -38.3, "noise": -36.6}, "176_mM1wc": {"strings": -0.0, "burst": -32.3, "contact": -46.1, "body": -17.2, "floor": -35.6, "noise": -28.3}, "276_jw1wc": {"strings": -0.1, "burst": -38.4, "contact": -41.8, "body": -18.9, "floor": -42.9, "noise": -35.4}, "277_Pw1wc": {"strings": -0.1, "burst": -33.9, "contact": -34.8, "body": -16.7, "floor": -37.9, "noise": -40.4}, "306_7c1wc": {"strings": -0.2, "burst": -31.5, "contact": -34.4, "body": -14.1, "floor": -38.2, "noise": -42.6}}
+done 306_7c1wc
+done 306_7c1wc
+done voc-v1_mix100-e6-structured_v12_final_learnedB_data100_noise_strongD_rise
+done voc-v2_fav20-e6-structured_v9_base_t32_noise_strongD
+media done

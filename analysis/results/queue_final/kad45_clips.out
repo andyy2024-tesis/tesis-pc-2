@@ -1,0 +1,7 @@
+/home/sis.virtual.uniandes.edu.co/a.boteror/Documentos/tesis/.venv/lib/python3.10/site-packages/torch/nn/utils/weight_norm.py:143: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+Removing weight norm...
+[WARNING] Min value of input waveform signal is -1.0059607028961182
+[WARNING] Min value of input waveform signal is -1.0262078046798706
+[WARNING] Min value of input waveform signal is -1.0176271200180054
+voc-s_stems20b 85 clips

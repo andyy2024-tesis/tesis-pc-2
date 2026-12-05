@@ -1,0 +1,62 @@
+[
+ {
+  "step": 4000,
+  "train_loss": 5.726555705070496,
+  "test_loss": 5.7993676634395825,
+  "n_windows": 85,
+  "share_burst_db": -37.164239568282895,
+  "share_strings_db": -0.08223260602153942,
+  "share_body_db": -17.49768693927917,
+  "share_contact_db": -44.273973286783814,
+  "share_floor_db": -32.003848540682604,
+  "share_noise_db": -39.81065587939219
+ },
+ {
+  "step": 8000,
+  "train_loss": 5.802471935749054,
+  "test_loss": 5.7079589507159065,
+  "n_windows": 85,
+  "share_burst_db": -36.815326409842854,
+  "share_strings_db": -0.12341618527475867,
+  "share_body_db": -16.058491914958775,
+  "share_contact_db": -38.79726629985396,
+  "share_floor_db": -31.867108439769606,
+  "share_noise_db": -26.489473373036635
+ },
+ {
+  "step": 12000,
+  "train_loss": 5.589610517024994,
+  "test_loss": 5.651974756577435,
+  "n_windows": 85,
+  "share_burst_db": -37.78114609860906,
+  "share_strings_db": -0.12027046953020729,
+  "share_body_db": -16.63994936905278,
+  "share_contact_db": -37.828200526948315,
+  "share_floor_db": -31.483437820831575,
+  "share_noise_db": -23.378236414207937
+ },
+ {
+  "step": 16000,
+  "train_loss": 5.263594925403595,
+  "test_loss": 5.620809448466582,
+  "n_windows": 85,
+  "share_burst_db": -36.61624904450116,
+  "share_strings_db": -0.13228917031579632,
+  "share_body_db": -16.161350588858916,
+  "share_contact_db": -37.59142713726758,
+  "share_floor_db": -31.432936404309416,
+  "share_noise_db": -23.290451214488364
+ },
+ {
+  "step": 20000,
+  "train_loss": 5.4770859479904175,
+  "test_loss": 5.617236765693216,
+  "n_windows": 85,
+  "share_burst_db": -36.89509966005798,
+  "share_strings_db": -0.13037617766438417,
+  "share_body_db": -16.744523908464434,
+  "share_contact_db": -37.44820251273797,
+  "share_floor_db": -31.59195540894752,
+  "share_noise_db": -21.34596519355493
+ }
+]
