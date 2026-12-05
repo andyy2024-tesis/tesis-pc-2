@@ -4,7 +4,7 @@ From the per-note fits of analysis/inharmonicity_strings.py (clean, tab-matched 
 pooled per-string law (STRING_LOG_B + fret law), so a piece played mostly on the basses doesn't look softer just
 because wound strings are. Per recording: the sum of those residuals over (n + 3), i.e. shrunk toward 0 with the weight
 of 3 notes, then centered over the recordings. The model multiplies its stiffness law by exp(offset): the average
-stiffness stays where it was (the color the user hears in the basses), only the differences between guitars are added.
+stiffness stays where it was (the color heard in the basses), only the differences between guitars are added.
 Writes analysis/results/inharmonicity_recording.csv (id, n, log_b_offset).
 Usage: uv run python analysis/inharmonicity_recording.py
 """

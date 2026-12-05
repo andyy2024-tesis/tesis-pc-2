@@ -1,6 +1,6 @@
 # Experiment 12 plan: a neural vocoder that refines the DDSP output (for approval)
 
-Idea (user, 2026-11-17): the DDSP model already gets pitch, inharmonicity, timing, dynamics and the parts of the
+Idea (2026-11-17): the DDSP model already gets pitch, inharmonicity, timing, dynamics and the parts of the
 sound roughly right; a neural network should not relearn that a note is a fundamental plus partials. It should take the
 DDSP output and make it realistic. Inference speed no longer matters, only realism.
 

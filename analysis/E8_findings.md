@@ -1,9 +1,9 @@
 # Experiment 8: what is the wind covering? New guitar phenomena (2026-10-28, overnight)
 
-Context (user listening of experiment 6c): adversarial training with the catch-all noise kept removes the artifacts on
+Context (listening to experiment 6c): adversarial training with the catch-all noise kept removes the artifacts on
 all five recordings and adds realism, but the wind comes back. Pattern: when the synthesizer cannot produce something,
-the model fills the gap with whatever it has (harmonic wobble without noise, wind with noise). Plan agreed with the
-user: (1) continue the with-noise adversarial run to 9000 steps; (2) loss test: spectral loss without its log term
+the model fills the gap with whatever it has (harmonic wobble without noise, wind with noise). Plan:
+(1) continue the with-noise adversarial run to 9000 steps; (2) loss test: spectral loss without its log term
 (the log term pays for filling quiet regions); (3) wind map; (4) try every candidate phenomenon; (5) a better
 discriminator if time allows.
 
@@ -128,7 +128,7 @@ adversarial fine-tune on this no-noise model, the setup that sounded most realis
 
 ## Is the wind a room reverb tail? (`analysis/room_check.py`, results in `analysis/results/room_check.json`)
 
-User listening (2026-10-29): adversarial with noise at 9000 steps sounds "more in the room" than 3000 despite more wind;
+Listening (2026-10-29): adversarial with noise at 9000 steps sounds "more in the room" than 3000 despite more wind;
 each original comes from a different recording setup. Test: correlate (log, 10 ms frames, 200 Hz-6.4 kHz) the noise,
 and what the original has between partials that the deterministic part lacks, with the playing level and the attacks
 smeared by a one-sided exponential of tau = 0-0.8 s (a reverb tail follows the smeared past).
@@ -146,7 +146,7 @@ floor could produce a steady background, but training prefers the movable noise 
 
 ## Chord buzz in the combined model trained without noise (`analysis/buzz_check.py`, `analysis/results/buzz_check.json`)
 
-User listening: `structured_v8_combo_nonoise` sounds buzzy, sometimes metallic when a chord is played; no steady hiss.
+Listening: `structured_v8_combo_nonoise` sounds buzzy, sometimes metallic when a chord is played; no steady hiss.
 Test: per octave band (400 Hz - 6.4 kHz) the envelope in dB at 1 kHz, its fluctuation power at 30-150 Hz (roughness,
 faster than the 4-50 Hz flapping) in 250 ms segments with 1 note sounding (212) or 3+ (577), model minus original.
 

@@ -1,6 +1,6 @@
 """Where do the short high clicks in the harmonics (strings part) come from?
 
-The user hears light high-pitched clicks in the strings stem of M2 + timbre 32 + adv (306, 277), also with the noise off.
+Light high-pitched clicks are heard in the strings stem of M2 + timbre 32 + adv (306, 277), also with the noise off.
 Detector: STFT (256 samples, 2 ms hop) of the strings part; power above 4 kHz per frame; a click is a frame more than
 CLICK_DB above the median of the surrounding +-40 ms and above an absolute floor (relative to the excerpt's HF RMS).
 Each click is located relative to the nearest onset, note end (voice cut) and MIDI end.

@@ -1,4 +1,4 @@
-"""Experiment 12: is the final DDSP's "contact" part contact, or a catch-all noise? (the user, 2026-11-19: on the page
+"""Experiment 12: is the final DDSP's "contact" part contact, or a catch-all noise? (raised 2026-11-19: on the page
 it sounds like noise, and it may be why the final DDSP is less real by KAD than the earlier favourite).
 
 contact = one noise per recording (16-band colour) times a per-voice level the network sets every frame; nothing ties

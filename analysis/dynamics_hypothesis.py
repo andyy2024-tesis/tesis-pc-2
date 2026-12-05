@@ -1,4 +1,4 @@
-"""User's hypothesis: recordings with wide dynamics / hard plucks are the ones the model gets wrong, because a
+"""Hypothesis: recordings with wide dynamics / hard plucks are the ones the model gets wrong, because a
 harder pluck changes the timbre (brighter), not just the level.
 
 Per recording (the 20 of experiment 4):

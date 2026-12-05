@@ -1,6 +1,6 @@
 # Experiment 6: adversarial fine-tuning (2026-10-27)
 
-Motivation (user listening): with audio features all samples sound better, but 176 still sounds like a cheap MIDI
+Motivation (listening): with audio features all samples sound better, but 176 still sounds like a cheap MIDI
 keyboard and there is a wind-like background noise. Confirmed by ear and measurement: the wind is the catch-all
 filtered noise (about -24 dB relative to the original in the quietest passages); noise floor and body are inaudible.
 Likely cause: the log-magnitude spectral loss rewards filling quiet spectral regions with noise.
@@ -25,7 +25,7 @@ files `_1_original`, `_2_before` (structured + body + audio features, with noise
 - The 3 s "023 restarts" excerpt: not corrupted (3.0 s, no repetition); short excerpts of a repetitive samba sound
   like they loop. Excerpts are ~9 s now.
 
-# User listening of the adversarial no-noise run (2026-10-27)
+# Listening to the adversarial no-noise run (2026-10-27)
 
 - No wind in any sample; no "cheap MIDI" character anymore. 306 sounds realistic ("super good").
 - Others (176 most, 023 some) have a "robotic flapping" sound, and the harmonics sound less polished than before.
@@ -59,7 +59,7 @@ Same settings as `structured_v5_body_audio_nonoise_strongD` (no noise, 64-channe
 from scratch with full checkpoints (generator, discriminator, optimizers, RNG; `--resume` continues exactly) and
 listening clips every 2000 steps (`analysis/results/e6/structured_v5_body_audio_nonoise_strongD_9k/audio/step*/`).
 
-Listening (user): adversarial was the best-sounding model on all five recordings despite the worst spectral loss;
+Listening: adversarial was the best-sounding model on all five recordings despite the worst spectral loss;
 spectral losses do not track perceived realism, so listening decides. Mel without noise had bad harmonics; mel with
 noise had cleaner harmonics than without, i.e. the catch-all noise seems to cover something real, not only "wind".
 
@@ -76,7 +76,7 @@ noise had cleaner harmonics than without, i.e. the catch-all noise seems to cove
 Loss plateaus 2000-6000 and improves only slightly by 9000. Flapping drops after 6000 (mean +0.7 -> +0.3/+0.4 dB) but
 176 stays clearly above the original (+1.1 dB).
 
-Listening (user, 2000 vs 9000 steps): 176 sounds equally ugly after 9000 steps; the others improve a little, but
+Listening (2000 vs 9000 steps): 176 sounds equally ugly after 9000 steps; the others improve a little, but
 the artifacts are still present and very ugly. Consistent with the loss barely moving: more steps do not fix it.
 
 ## Diagnosis after 6b (2026-10-28)

@@ -60,13 +60,13 @@ Held-out medians (85 music windows, 17 recordings; LSD = log-spectral distance, 
 Findings
 - Body pluck response: low-end error 10.34 -> 8.59 (better on 94% of windows, now better than DDSP), and the noise
   share drops by 7.5 dB (-22.7 -> -30.2 dB): the body now explains what the noise was faking. Overall loss unchanged.
-- No-noise ablation (user's idea): removing the catch-all noise costs plain DDSP 0.15 loss (6.37 -> 6.52; the
+- No-noise ablation: removing the catch-all noise costs plain DDSP 0.15 loss (6.37 -> 6.52; the
   structured model beats it on 92% of windows) but costs the structured model nothing (6.34 -> 6.31). Without noise,
   structured beats DDSP on every metric (attack 7.89 vs 8.19, 2-8 kHz 8.58 vs 9.29, <200 Hz 10.38 vs 11.15).
   This is the clearest evidence so far for the thesis claim: the structure explains what plain DDSP needs noise for.
 - Without noise the low end gets worse again (10.38) despite the body: some low-end energy is genuinely noise-like
   (room rumble, handling), which a small residual noise should keep covering.
-- Listening (round 1): all models sounded equally bad to the user; a likely large missing piece is room reverb
+- Listening (round 1): all models sounded equally bad; a likely large missing piece is room reverb
   (GAPS recordings are full of room sound; no model has any reverb yet).
 
 # Round 3: room reverb + per-recording settings fix (2026-10-26/27)
@@ -89,10 +89,10 @@ learned reverb per recording: `uv run python analysis/e4_reverb_report.py struct
 - The per-recording table fix helps (6.34 -> 6.22, best so far). The reverb doesn't help the metrics (6.28; worse
   than without on 60% of windows), for either model.
 - Learned RT60s now differ per recording (0.4-1.3 s mid bands) but don't match listening: 276 (clear reverb to the
-  user's ear) gets one of the weakest wet levels. Likely the strings' own learned sustain absorbs the room tail
+  ear) gets one of the weakest wet levels. Likely the strings' own learned sustain absorbs the room tail
   (the spectral loss can't tell a reverb tail from a longer string decay).
 - Structured stays ahead of DDSP with reverb (6.28 vs 6.39, attack better on 71% of windows) and needs far less noise.
-- User listening (round 2 models): structured sounds a little better than DDSP; 023 sounds very good, 176/276/277
+- Listening (round 2 models): structured sounds a little better than DDSP; 023 sounds very good, 176/276/277
   sound like a cheap MIDI keyboard, 306 in between. Per-recording loss tracks this (023 5.8 vs 6.7-7.7).
 - Dynamics hypothesis (`analysis/dynamics_hypothesis.py`): dynamic range does not explain it; how brightness changes
   with loudness does correlate with error (rho -0.50) but the measure is likely confounded by reverb/overlap.

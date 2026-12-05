@@ -1,6 +1,6 @@
 # Experiment 11: the final model (2026-11-17, overnight)
 
-## What the user's ear decided (experiment 10 listening, 2026-11-17 ~00:40)
+## What listening decided (experiment 10 listening, 2026-11-17 ~00:40)
 
 - Windowed attention sounds best (cleaner dynamics and harmonics) on 306, 276 and 176, despite a worse loss; on 277
   (strummed chords) the bidirectional LSTM is better: attention struggles when many notes sound.
@@ -22,7 +22,7 @@ recipe, 3000 steps, complex D, with the rise penalty 20)
 | T4 `structured_v11_m1_attn_ahead_contact` | T2 + contact part from scratch (starts audible, -8) + rise penalty in training | fast high events get their own part |
 | R `structured_v11_m1_attn_ahead_rec` | T2 + the recording reaches every part that could depend on it (`rec_all`) | different guitars, microphones and rooms |
 
-R, the user's request: audit of what read the recording before: the network input, per-frame correction, note levels,
+R, requested after listening: audit of what read the recording before: the network input, per-frame correction, note levels,
 per-note attack, noise, floor and body EQ did; the base decay of each partial (pitch and frequency only), the body
 response (one waveform for all guitars, 6-band EQ below 800 Hz: can't move a resonance), the stiffness (one law) and
 the attack time (2 ms) and end-of-note fade (5 ms) did not. Double decay/beating, click and sympathetic strings are not
@@ -34,7 +34,7 @@ per-string law, shrunk with 3 notes, centered; sd 0.16, range -0.38..+0.24), so 
 Tail (no adversarial, after R's adversarial step starts), in order:
 - M2rec `structured_v11_m2_rec`: M2 + per-note attack (`structured_v10_m2_burst`, 5.77) with `rec_all`, which in M2
   also reaches the polarization MLP (double decay, beating) and the click (a per-recording EQ from the embedding,
-  ~4 bands per octave); the body's fine EQ goes to 8 kHz there (42 bands). The user's question: did M2 fail because
+  ~4 bands per octave); the body's fine EQ goes to 8 kHz there (42 bands). Open question: did M2 fail because
   those parts were the same for every guitar? (M2 has no sympathetic strings either.)
 - S1, S5, S3, S2 (below).
 - R32 `structured_v11_m1_attn_ahead_rec32`: R with a 32-dim recording embedding. With 20 recordings and 16 dims, the

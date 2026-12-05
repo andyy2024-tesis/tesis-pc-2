@@ -1,6 +1,6 @@
 # Experiment 10: attack vs noise, strings from the tablature, network backbones (2026-11-16, overnight)
 
-User listening of the section-18 stems (2026-11-15): (1) M1's residual noise has the "snare"; M2's sounds like very
+Listening to the section-18 stems (2026-11-15): (1) M1's residual noise has the "snare"; M2's sounds like very
 violent wind, maybe still picking up attacks, much less obviously. (2) The short high pitches of M2 + timbre 32 + adv are
 in the harmonics stem: a very light, high click, quiet but noticeable because it is high.
 
@@ -128,7 +128,7 @@ Readings:
 
 - Strings: the largest single gain of the night (-0.12 vs M2 + timbre 32, four times the seed spread), with less wind
   and fewer ticks. Knowing the string (and with it which partials, how stiff, how it decays) matters more than the network.
-- Windowed causal attention (the user's idea 2) beats the GRU by 0.06 and, unlike the biLSTM, would work in real time.
+- Windowed causal attention (idea 2) beats the GRU by 0.06 and, unlike the biLSTM, would work in real time.
 - The favourite + per-note attack: same recipe, 0.06 better, snare down ~8 dB, noise ~3 dB closer to the room.
 - Stage 3 (queued): M2 + strings + adv, M2 + strings + attention, M1 + per-note attack + strings (+ adv).
 
@@ -197,6 +197,6 @@ Stage 4 (running, ~13:30): strings with seed 1; M1 + per-note attack + room back
 Same adversarial recipe on M1 + timbre 32 + per-note attack + room background + strings
 (`e6/structured_v10_m1_burst_floor_strings_noise_strongD`), against the favourite (`e6/structured_v9_base_t32_noise_strongD`):
 loss 5.78 vs 5.93; wind -22.0 vs -19.0 dB; snare -2.1 / +0.9 vs +14.2 / +12.3 dB; noise share of the attack 2-7 % vs
-99-100 %; noise vs room -1.9 / +4.0 vs +8.0 / +8.5 dB; ticks 5 vs 5. By the numbers it fixes both noise problems the user
-heard (snare, wind) without new artifacts. Candidates for the ear: this one, and M2 + timbre 32 + strings + adv + rise
+99-100 %; noise vs room -1.9 / +4.0 vs +8.0 / +8.5 dB; ticks 5 vs 5. By the numbers it fixes both noise problems heard
+by ear (snare, wind) without new artifacts. Candidates for the ear: this one, and M2 + timbre 32 + strings + adv + rise
 penalty (5.73, 8 ticks).

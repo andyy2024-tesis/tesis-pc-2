@@ -1,7 +1,7 @@
 # Experiment 12: final DDSP model, then a neural vocoder that refines it
 
 Plan (approved 2026-11-17 with V3b, stems and the 44.1 kHz phase): `analysis/E12_vocoder_plan.md`.
-User's question on approval: why teach the vocoder guitar on real audio instead of DDSP renders of all 270 recordings?
+Question at approval: why teach the vocoder guitar on real audio instead of DDSP renders of all 270 recordings?
 Answer: phase 2 teaches the last step (mel -> waveform) that every mel route needs, and real mels are what V3's output
 looks like; DDSP pairs are phase 3. More DDSP pairs need a DDSP trained on those recordings (per-recording parts) with
 good note alignment and tab strings: 80 more training-split recordings pass (transcription f >= 0.93, tab matched >= 0.88
@@ -27,7 +27,7 @@ Adversarial fine-tunes (same recipe as T4adv: complex D, 64 ch, D lr x2, 3000 st
 | `e6/structured_v12_final_learnedB_noise_strongD_rise` | 5.82 | -23.9 | 0 |
 | T4adv, for reference | 5.83 | -24.3 | 2 |
 
-**Final DDSP: `e6/structured_v12_final_learnedB_noise_strongD_rise`** (learned stiffness, as the user wanted; loss tie,
+**Final DDSP: `e6/structured_v12_final_learnedB_noise_strongD_rise`** (learned stiffness, as preferred; loss tie,
 less wind than the shared-stiffness version, no high clicks). Its renders of the 20 recordings (mix + parts, aligned
 sample by sample with the real audio) are the vocoder pairs: `analysis/results/e12/renders/<run>/`.
 
@@ -60,7 +60,7 @@ real 24 kHz window; the 44.1 kHz input is the raw 48 kHz GAPS file at the same p
 | BigVGAN-v2 44 kHz | 4.40 | 6.03 |
 | DisCoder 44.1 kHz | 4.46 | 6.11 |
 
-Listening page 6 (https://claude.ai/artifact/6du45ZyZdAEwrmTRSJWDrM): the final DDSP next to the favourite and T4adv;
+Listening page 6: the final DDSP next to the favourite and T4adv;
 the 24 kHz ceiling; the 44.1 kHz vocoders. The parts of a vocoder version are what went in, what it added and what it
 removed, from spectrogram magnitudes: a vocoder keeps the timing (envelope lag < 1.2 ms) but not the waveform's phase
 (sample correlation with its input -0.2 to 0.25), so subtracting waveforms would give the whole piece back.
@@ -158,7 +158,7 @@ zero-initialised input layer moves, that constant swamps the vocoder (V2's injec
 in `Refiner.forward`: the part mels enter as (log-mel + 11.513) x 0.1 (silence 0, loud parts ~1). Rerun
 `s_stems20b` at the start of `phase45.sh`.
 
-## Measuring realism: KAD instead of the spectral loss (decided with the user, 2026-11-18)
+## Measuring realism: KAD instead of the spectral loss (decided 2026-11-18)
 
 The spectral loss compares with one specific recording, so it rewards a smooth average and penalises realistic but
 different detail; in the literature it also misranks systems against listeners (Jonason et al. 2023, polyphonic
@@ -204,7 +204,7 @@ KAD x 100 (lower = closer to real), [95% interval]; spectral loss for comparison
   favourite M1 + timbre 32 + adv 1.54 / 0.171 (loss 5.93), T4adv 1.99 / 0.212 (5.83), final DDSP learned + adv
   3.22 / 0.177 (5.82), final shared + adv 3.67 / 0.257 (5.81), final learned without adversarial 7.22 / 0.187 (5.71).
   The loss ranks the favourite last; PANNs ranks it most real (favourite - final -1.68 [-2.61, -0.92]); EnCodec
-  sees no difference. The final DDSP (strings + recording everywhere) is less real by PANNs than the DDSP the user
+  sees no difference. The final DDSP (strings + recording everywhere) is less real by PANNs than the DDSP
   preferred by ear, and V2 on it (1.35) only reaches the favourite alone. The adversarial fine-tune is what makes
   any DDSP real by PANNs (7.22 -> 3.22).
 - Listening page: every model table shows loss and KAD (PANNs · EnCodec); page 6 section "medir-realismo".
@@ -255,14 +255,14 @@ re-queued data100 adversarial, renders and V1-100). KAD x 100 against the same 8
 - `analysis/e12_kad_clips.py` now handles 44.1 kHz runs (real window at 44.1 kHz or DDSP upsampled, output back to
   24 kHz) and `voc-pretrained44[-real]`; `analysis/e12_kad.py` takes extra paired baselines from `KAD_BASES`.
 
-## The user's ear on page 6 (2026-11-19) and what followed
+## Listening on page 6 (2026-11-19) and what followed
 
 - By ear V1 and V2 are by far the best ("finally some realism", good room acoustics); favourite V2. Mel refiners
   (flow, diffusion) sound very ugly. The vocoders tuned only on real audio pass the DDSP's wind through and barely
   improve the timbre. Agrees with KAD on every point. V2's parts: it adds room/reverb ("through a thick wall") and
   removes wind and high harmonics.
 - Favourite DDSP by ear: the final DDSP (learned stiffness + adv), not M1 + timbre 32 + adv that KAD ranks first; the
-  user's guess is that the earlier favourite is too clean for the per-window loss. Decision: train V2 on the pairs of
+  likely reason is that the earlier favourite is too clean for the per-window loss. Decision: train V2 on the pairs of
   M1 + timbre 32 + adv anyway (`v2_fav20`, queued in `restart.sh` after V1-100).
 - 44.1 kHz: hard to tell from 24 kHz (276_jw1wc has more detail at 44.1 kHz); to be discussed before more work.
   V2 at 44.1 kHz (`p5_v2_mix20_44k`, from p5_real44): loss 6.00 / 6.03 / 6.07 / 6.01 (steps 0-6000; no gain over its
@@ -290,7 +290,7 @@ KAD x 100 against the same 85 windows (PANNs / EnCodec), loss at the last evalua
 
 - V2 on the KAD-preferred DDSP is not better: vs V2 on the final DDSP PANNs +0.29 [-0.11, +0.69], EnCodec +0.15
   [+0.01, +0.29]. The vocoder barely improves that DDSP (1.54 -> 1.64) but takes the final DDSP from 3.22 to 1.35:
-  what matters is how DDSP and vocoder complement each other, not how real the DDSP sounds alone. The user's ear
+  what matters is how DDSP and vocoder complement each other, not how real the DDSP sounds alone. Listening
   (final DDSP preferred) was the better guide; V2 on the final DDSP stays the best result.
 - 100 recordings: the DDSP is as real by PANNs (3.26 vs 3.22) and slightly better by EnCodec (0.12 vs 0.18); loss
   5.72 vs 5.82. V1 on its pairs gains by loss (5.75 vs 5.80) but is less real by KAD (PANNs +1.04 [+0.24, +1.96],
@@ -306,7 +306,7 @@ KAD x 100 against the same 85 windows (PANNs / EnCodec), loss at the last evalua
 
 ## Page 7 by ear, the isolating DDSPs and the 100-recording glitches (2026-11-19 evening)
 
-The user's ear (page 7, blind mode):
+Listening (page 7, blind mode):
 - V2 better than S.
 - Phase 4 (V2 on the strings part only): very similar to full V2, no confident winner, but it adds artifacts: 023 at
   ~6 s a periodic "thu thu thu" (like a spinning wheel), 176 after almost every strum (quiet but noticeable). Full V2
@@ -328,12 +328,12 @@ same 85 windows, paired differences [95%]; EnCodec 0.15-0.21, no clear differenc
 | final (T4adv + strings + recording everywhere 32 + learned stiffness) | 5.82 | 3.22 |
 | final without contact (`v13_final_nocontact`) | 5.81 | 1.98 (-1.24 [-1.97, -0.65] vs final; vs T4adv -0.01) |
 
-- Contact, trained in, is what makes the final DDSP less real by KAD (the user's hunch): +0.54 on attention-ahead and
+- Contact, trained in, is what makes the final DDSP less real by KAD (as suspected by ear): +0.54 on attention-ahead and
   +1.24 on the final. Removing it from the trained final made it far worse (8.70) because the other parts relied on
   it; trained without it from the start, they adapt.
 - Strings on attention-ahead hurt (1.46 -> 2.68), unlike on M1 (2.17 -> 1.39).
 - The wind meter (catch-all level in quiet passages) does not show attention-ahead + adv as windier than the final
-  (-24.5 vs -23.9 dB; final without contact -24.6, ahead + strings -22.5), so the wind the user hears there is not the
+  (-24.5 vs -23.9 dB; final without contact -24.6, ahead + strings -22.5), so the wind heard there is not the
   catch-all level; not pinned down.
 
 The 100-recording glitches (excerpts of 276_jw1wc and 023_Ypswc; CQT vs the real excerpt and the 20-recording DDSP; pair
@@ -347,7 +347,7 @@ renders by part; scratch scripts, not kept):
 - Over all 20 recordings the 100-recording DDSP is not worse on average: level drop after 3748 isolated scored note
   ends 8.6 dB vs 7.8 dB with 20 recordings (real 6.7), notes > 10 dB too loud 0.4% vs 0.3% (4524 note bodies). Rare
   local glitches, which KAD (clip averages) barely sees.
-- Training length (corrected the same evening; first told the user "the same steps"): the 100-recording DDSP had
+- Training length (corrected the same evening; first reported as "the same steps"): the 100-recording DDSP had
   12000 + 3000 steps (E9: 80 recordings plateau from step 8000), the 20-recording one 4000 + 3000, so each recording
   got ~1.7x fewer steps in the first phase and 5x fewer in the adversarial one. The learned per-string stiffness of the
   same guitar disagrees between the two runs (276 string 4: x0.87 vs x1.49), i.e. the per-recording settings are not
@@ -357,23 +357,23 @@ renders by part; scratch scripts, not kept):
   guess each room from the input; that is the "average sound" reason given for V1-100, not a claim that more data
   generalises.
 
-## The user's decisions and the vocoder recording embedding (2026-11-19 night; `queue_final/v2_nocontact.sh`, `embed2.sh`)
+## Decisions and the vocoder recording embedding (2026-11-19 night; `queue_final/v2_nocontact.sh`, `embed2.sh`)
 
-- "Final sin contacto" vs the final DDSP by ear: similar; still prefers the final DDSP. What the user calls "wind" is
+- "Final sin contacto" vs the final DDSP by ear: similar; still prefers the final DDSP. What sounds like "wind" is
   the attacks not being smooth: filtered noise at each pluck (less in the final DDSP). V2 on the no-contact DDSP's pairs
   anyway (`v2_nocontact20`, same recipe as v2_inject20).
-- The user keeps the verdict on the 100-recording glitches (the measurements above may not be what was heard).
+- The listening verdict stands on the 100-recording glitches (the measurements above may not be what was heard).
 - `scripts/e12_vocoder.py --rec-emb ddsp | table`: the vocoder learns which recording a segment comes from. "ddsp" =
   the DDSP's own recording embedding (frozen, standardised, a buffer saved with the generator), "table" = a fresh
   embedding learned by the vocoder (10x learning rate); a shared layer (32 -> 128, LeakyReLU) and a zero-initialised
   per-channel scale and shift after the input layer and after each of the upsampling stages, so step 0 is the vocoder
   without it (checked: step-0 loss 5.806 vs 5.805 for V1-100's start, 5.891 = v2_inject20's start). Rows' recording
   ids in config.json (`rec_ids`); `refiner_from_config` and `G.rec_of` used by e12_kad_clips and e12_refine_excerpts.
-- Queue (`embed2.sh`, replacing `embed.sh` before it started anything). The user: the 100-recording runs use the
+- Queue (`embed2.sh`, replacing `embed.sh` before it started anything). Decision: the 100-recording runs use the
   embedding type that wins on 20 recordings, and every 100-recording vocoder gets the 20-recording training per
   recording (6000 steps on 20 -> 30000 on 100). All V2 from p2_real:
   1. `v2_recddsp20` vs `v2_rectable20` (final DDSP's 20-recording pairs, 6000 steps); PANNs KAD picks the type into
-     `queue_final/embed_choice.txt`, read only when step 3 starts (the user's ear can override it).
+     `queue_final/embed_choice.txt`, read only when step 3 starts (listening can override it).
   2. The 100-recording DDSP with the 20-recording budget per recording (`structured_v12_final_learnedB_data100x5`:
      20000 + 15000 adversarial steps), its pairs and KAD.
   3. V2 on those pairs with the picked embedding (`v2_rec<pick>x5`) and without (`v2_x5`), 30000 steps each.

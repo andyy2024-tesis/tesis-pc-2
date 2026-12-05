@@ -1,7 +1,7 @@
 # Experiment 9: noise only around the plucks (2026-10-29, overnight)
 
 Why: the room check (E8) says the wind is each recording's steady background (room tone, mic hiss) played with gusts by
-the catch-all noise, which can move every frame. User listening: with the noise switched off, the adversarial model
+the catch-all noise, which can move every frame. Listening: with the noise switched off, the adversarial model
 (3000 steps) sounds the same minus the wind, so the noise only adds wind there; at 9000 steps it is less clear.
 
 Change (`noise_gate` in NetConfig): the catch-all noise is multiplied by a gate that is 1 around each onset (fades in
@@ -9,7 +9,7 @@ over the 20 ms before it, full for 10 ms after, then decays with a 25 ms time co
 steady background is left to the per-recording stationary floor, which can't gust. On the held-out windows the gate is
 above 0.5 only 3-19 % of the time (per recording) and below 0.01 41-92 % of the time.
 
-Runs (from scratch, 4000 steps, then the adversarial fine-tune of the user's favourite: complex discriminator, 64
+Runs (from scratch, 4000 steps, then the adversarial fine-tune of the favourite by ear: complex discriminator, 64
 channels, D lr x2, 3000 steps):
 - `structured_v5_gated`: base (structured + body + audio features) + gate -> `e6/structured_v5_gated_noise_strongD`
 - `structured_v8_gated`: combined (body to 6 kHz + two decays + click) + gate -> `e6/structured_v8_gated_noise_strongD`
@@ -51,7 +51,7 @@ Caveat: like the per-note loudness and the audio tracks, the timbre is read from
 (conditioning, not generation from the score alone). To generate from a score, it would need a model of how
 timbres vary from note to note (e.g. sample them from the training notes of the same pitch and loudness).
 
-## Results: adversarial fine-tunes of the gated models (complex D, 3000 steps, as the user's favourite)
+## Results: adversarial fine-tunes of the gated models (complex D, 3000 steps, as the favourite by ear)
 
 | model | loss | noise share | wind (quiet 20 %) |
 |---|---|---|---|
@@ -61,7 +61,7 @@ timbres vary from note to note (e.g. sample them from the training notes of the 
 
 The gate holds under adversarial training: the noise no longer climbs (the ungated runs went from ~-22 to ~-20).
 Combined + gate + adversarial has a lower loss than the favourite and ~33 dB less wind. Whether it sounds as real
-as the favourite is the user's call (listening page section "ruido-en-ataque").
+as the favourite is for the ear to decide (listening page section "ruido-en-ataque").
 
 | model | loss | noise share | wind |
 |---|---|---|---|
@@ -71,7 +71,7 @@ as the favourite is the user's call (listening page section "ruido-en-ataque").
 
 32 partials instead of 16: a small further gain (5.82 -> 5.77). The adversarial fine-tune costs ~0.05-0.07 of loss
 here (as before: 6.00 -> 6.09 without timbre); whether it still helps the sound is for the ear. Continued to 9000 steps
-(`_9k`) because the user preferred the 9000-step favourite.
+(`_9k`) because the 9000-step favourite sounded better.
 
 ### Longer adversarial on timbre 32 (resumed 3000 -> 9000 steps, `e6/structured_v9_timbre32_noise_strongD_9k`)
 
@@ -227,7 +227,7 @@ steps: S2 differs from S1 + cuerpo only in the code (per-recording tables, E4 ro
 
 ## Timbre without the gate (2026-11-06)
 
-The user rejected the gate by ear, so the timbre was re-tested with the noise on all the time. Same 85 windows, means.
+The gate was rejected by ear, so the timbre was re-tested with the noise on all the time. Same 85 windows, means.
 
 | model | loss | wind |
 |---|---|---|
@@ -249,7 +249,7 @@ Ear (section 18): every no-gate timbre model beats M1 + adv on 023, the adversar
 306, and M1 + timbre 32 + adv is the most-named favorite. With the noise off at render there are none of the old artifacts; with it
 on there is always wind. M2 + timbre 32 + adv sometimes has short isolated high pitches on 306 and 277, also with the noise off.
 
-`analysis/noise_role.py` (85 windows, sustained frames) tests the user's idea that the noise keeps other parts from learning the
+`analysis/noise_role.py` (85 windows, sustained frames) tests the idea that the noise keeps other parts from learning the
 wrong thing. Wobble is the frame-to-frame change of the GRU correction on sounding voices, dB per 10 ms, partials 9-24 / 25-60:
 
 | trained | models | wobble | strings at 2-4 kHz, on partials |
@@ -263,7 +263,7 @@ wrong thing. Wobble is the frame-to-frame change of the GRU correction on soundi
 So the idea holds: the models heard as buzzy have up to 20 times the wobble, and their strings are 13-23 dB louder on the partials at 2-4 kHz
 and 12-28 dB louder between them. Denied the noise, the strings imitate the broadband bed by raising high partials and shaking them.
 The loss does not punish this: M2 + compuerta + timbre 32 has the best loss of all (5.77). Wobble is the first number that follows
-what the user hears as artifacts, though M1 + compuerta is a weak case (0.9 / 1.7 and still heard with artifacts).
+what is heard as artifacts, though M1 + compuerta is a weak case (0.9 / 1.7 and still heard with artifacts).
 
 `analysis/high_partials.py` (97 isolated notes, including training audio, since held-out has only 11): up to 2 kHz the model's
 partials match the original within about 2 dB from 50 to 700 ms. At 2-4 kHz the model falls short, 4 dB at 50 ms and 19 dB at 700 ms.
@@ -276,15 +276,15 @@ fixed: 7 of 20 reach digital silence in their quietest frames, and high-band lev
 
 Not explained: the short high pitches. A scan finds short high blobs, but M1 + timbre 32 + adv has about as many as M2 + timbre 32 +
 adv against the original (160 vs 177), 306 and 277 are busier on every model, and smoothing the GRU correction at render barely
-changes the count. Zeroing the detune changes few of them. So this detector does not isolate what the user hears; it needs timestamps.
+changes the count. Zeroing the detune changes few of them. So this detector does not isolate what is heard; it needs timestamps.
 
 Smoothing the GRU correction at render (no training) costs little loss: M2 + compuerta + timbre 32 with noise off goes 5.78 -> 5.83
 at 100 ms. Whether that removes the buzz has not been listened to.
 
 ## Who plays the attack (stems and the "snare")
 
-Listening again, the user heard two things in the catch-all noise: a steady wind, plus a hit at every pluck, "like a snare
-drum". New rule from the user: if the noise holds only wind (room noise), it can be switched off and nothing is lost. If
+Listening again, two things were heard in the catch-all noise: a steady wind, plus a hit at every pluck, "like a snare
+drum". New rule: if the noise holds only wind (room noise), it can be switched off and nothing is lost. If
 it holds attacks, a deterministic part is missing or the noise is stealing work from one.
 
 `analysis/render_stems.py` renders every part of a model separately on the five listening excerpts, using the same windows

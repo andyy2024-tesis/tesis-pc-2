@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code or the weights, please cite the thesis."
+title: "Síntesis de guitarra"
+type: software
+authors:
+  - family-names: "Botero Ruiz"
+    given-names: "Andrés"
+    affiliation: "Universidad de los Andes"
+license: MIT
+repository-code: "https://github.com/andyy2024-tesis/sintesis-guitarra"
+url: "https://huggingface.co/andyy2024/sintesis-guitarra"
+date-released: "2026-12-04"
+preferred-citation:
+  type: thesis
+  title: "Síntesis de guitarra"
+  authors:
+    - family-names: "Botero Ruiz"
+      given-names: "Andrés"
+  thesis-type: "Proyecto de grado, Ingeniería de Sistemas y Computación"
+  institution:
+    name: "Universidad de los Andes"
+  year: 2026
+  url: "https://github.com/andyy2024-tesis/sintesis-guitarra"
