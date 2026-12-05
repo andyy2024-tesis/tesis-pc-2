@@ -18,13 +18,16 @@ parts follow the instrument (strings with inharmonicity, body, pluck attack, con
 followed by a neural vocoder (BigVGAN-v2 fine-tuned to turn the DDSP output into realistic audio). 24 kHz, mono.
 Trained on GAPS, nylon-string classical guitar recordings with aligned scores.
 
+Code, lab notebooks and audio excerpts: [github.com/andyy2024-tesis/sintesis-guitarra](https://github.com/andyy2024-tesis/sintesis-guitarra)
+(`uv run python scripts/weights.py fetch` there downloads these files into place).
+
 The model does **resynthesis**: besides the notes (MIDI), it reads controls measured from a recording (each note's
 attack spectrum, loudness and pitch curves). To play from MIDI alone, a control network makes those controls
 (`guitar-vst/runs/`).
 
 ## Files
 
-Paths mirror the code repositories (`tesis/` = thesis code, `guitar-vst/` = the REAPER instrument).
+Paths mirror the code: `tesis/` = the repository above, `guitar-vst/` = a MIDI-to-controls instrument built on it.
 
 | Path | What |
 |---|---|
@@ -39,6 +42,18 @@ Paths mirror the code repositories (`tesis/` = thesis code, `guitar-vst/` = the 
 
 Files are PyTorch `torch.save` outputs; checkpoints that store optimizer state or configs need
 `torch.load(..., weights_only=False)`, so load them only from this repository.
+
+## Citation
+
+```bibtex
+@misc{botero2026sintesis,
+  author       = {Botero Ruiz, Andr{\'e}s},
+  title        = {S{\'i}ntesis de guitarra},
+  howpublished = {Proyecto de grado, Ingenier{\'i}a de Sistemas y Computaci{\'o}n, Universidad de los Andes},
+  year         = {2026},
+  url          = {https://github.com/andyy2024-tesis/sintesis-guitarra}
+}
+```
 
 ## Credits and license
 
