@@ -1,0 +1,23 @@
+- [Guitar DDSP thesis](thesis-guitar-ddsp.md) — goal, dataset (GAPS, nylon), constraints, reference papers
+- [Env pitfalls](env-pitfalls.md) — numba pin, torch cu124 index, use uv add/uv run, GAPS location
+- [Audio player prefs](audio-player-prefs.md) — clips start at 0, no loop, one at a time
+- [Overnight autonomy](overnight-autonomy.md) — when user is away, run next ideas without waiting
+- [Always commit+push](always-commit-push.md) — both repos (tesis-doc-2 and tesis code): commit+push after every change, unasked
+- [Listening stems](listening-stems.md) — every listening section: per-part audio per model, revealed by clicking the model label
+- [Listening pages](listening-pages.md) — page split (511-file limit), URLs of pages 1-3, how to add a section
+- [Ear verdicts e10](ear-verdicts-e10.md) — attention wins by ear, strings sound synthetic, keep per-note attack; drives final model (e11)
+- [Ear verdicts e11](ear-verdicts-e11.md) — final DDSP = T4adv + strings + rec everywhere (32), stiffness learned not measured; then vocoder stage
+- [Vocoder stage](vocoder-stage.md) — experiment 12: DDSP + neural vocoder refinement, approved phases, scripts and folders
+- [Vocoder metric: KAD](vocoder-metric-kad.md) — rank vocoders by KAD (PANNs + EnCodec, paired, bootstrap), not MSS or FAD
+- [Ear verdicts e12](ear-verdicts-e12.md) — V2 best; final system = first 100-rec DDSP → V2 + embedding (page 8); contact = noise filter; listens blind
+- [Talk before acting](talk-before-acting.md) — a question or 'wait' from the user = answer only, launch nothing (even approved runs)
+- [Plan dependencies](plan-dependencies.md) — 'after picking X, run Y' means Y uses the winner; no defaults in between
+- [Training length](training-length.md) — match training per recording before judging more data; loss plateau ≠ realism plateau
+- [Thesis writing](thesis-writing.md) — tesis-doc-2 complete with exp 10-12 + final system (2026-12-03); only repo URL still \pendiente
+- [Thesis style](thesis-style.md) — impersonal voice, never 'el autor pidió'; generate real figures; single column 11pt
+- [Listening test](listening-test.md) — test for friends on Vercel (listening-test-1) + Neon; design, tables, where the DB URL and deploy key live
+- [Poster feedback](poster-feedback.md) — advisor wants yellow/blue template, self-contained text, general objective, data in methodology
+- [VST plan](vst-plan.md) — guitar-vst repo: final instrument done 2026-12-01 (attention net-synth, follow, Reaper action + demo RPP); history of rounds
+- [Thesis talk](thesis-talk.md) — 10-min defense deck (Slides artifact W2pv9…), slide plan, demo video recorded (record_demo.sh), numbers to confirm
+- [Slides style](slides-style.md) — presentations: pictures to talk over, only key words, no detailed numbers
+- [Project portability](project-portability.md) — off the uni PC 2026-12-04: weights on HF (andyy2024/sintesis-guitarra), scripts/weights.py fetch, notes in repo; private repo now, public thesis repo later with fresh history
