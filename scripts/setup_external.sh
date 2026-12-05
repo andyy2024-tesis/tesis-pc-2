@@ -31,6 +31,9 @@ if [[ ! -x "$EXT/kadtk/.venv/bin/python" ]]; then
   uv venv -p 3.10 "$EXT/kadtk/.venv"
   uv pip install --python "$EXT/kadtk/.venv/bin/python" --index-strategy unsafe-best-match \
      --extra-index-url https://download.pytorch.org/whl/cpu -r "$REQ/kadtk_requirements.txt"
+  # tensorflow and tensorflow-cpu write the same files and a parallel install mixes them (import fails with an
+  # undefined symbol): reinstall tensorflow alone so its files win, as on the original machine.
+  uv pip install --python "$EXT/kadtk/.venv/bin/python" --reinstall-package tensorflow --no-deps tensorflow==2.21.0
   sed -i '/^from turtle import st$/d' "$EXT"/kadtk/.venv/lib/python3.10/site-packages/kadtk/model_loader.py
 fi
 
